@@ -89,4 +89,4 @@
 
 ---
 
-[js-browser-sample]: (https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/blob/main/Week01/examples/testJS_Browser.html)
+[js-browser-sample]: https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/blob/main/Week01/examples/testJS_Browser.html
