@@ -56,8 +56,9 @@
 
     - $[T]$ **1 Test** carried out during the normal exam period.
         - The test may be repeated in the appeal season.
-    - $[E]$ **Exercise Series** with individual delivery.
-    - $[A]$ **Web Application** with 3 parts.
+    - $[CP] = [E] + [A]$
+        - $[E]$ **Exercise Series** with individual delivery.
+        - $[A]$ **Web Application** with 3 parts.
         - The individual grade for each group element will be determined in an **oral discussions**, focused on the assignments carried out during the semester.
 
 - **To pass the course, the student must meet all the following conditions**:
