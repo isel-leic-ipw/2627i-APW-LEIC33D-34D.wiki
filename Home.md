@@ -1,0 +1,10 @@
+# APW 26/27 (LEIC 33D and 34D):
+
+- [Introduction to the Course Unit](https://github.com/isel-leic-ipw/2526i-APW-LEIC33D-34D/wiki/00-Introduction-to-the-Course)
+
+## Content
+
+### JavaScript Programming
+
+1. [JavaScript: Overview and Evolution](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/01-JS-Overview-and-Concepts)
+2. [JavaScript: Values, Types, and Operators](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/02-JS-Values-Types-Operators)
