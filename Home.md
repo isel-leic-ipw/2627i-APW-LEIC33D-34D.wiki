@@ -1,6 +1,6 @@
 # APW 26/27 (LEIC 33D and 34D):
 
-- [Introduction to the Course Unit](https://github.com/isel-leic-ipw/2526i-APW-LEIC33D-34D/wiki/00-Introduction-to-the-Course)
+- [Introduction to the Course Unit](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/00-Introduction-to-the-Course)
 
 ## Content
 
