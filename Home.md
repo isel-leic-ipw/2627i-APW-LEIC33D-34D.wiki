@@ -8,4 +8,4 @@
 
 1. [JavaScript: Overview and Evolution](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/01-JS-Overview-and-Concepts)
 2. [JavaScript: Values, Types, and Operators](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/02-JS-Values-Types-Operators)
-3. [JavaScript: Program Structures](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-LEIC34D/wiki/03-JS-Structures)
+3. [JavaScript: Program Structures](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/03-JS-Structures)
