@@ -62,6 +62,36 @@
     }
     ```
 
+### Strict Mode
+- Strict mode enables stricter JavaScript rules and helps detect common errors.
+- Add `"use strict";` at the beginning of a script or function.
+- Some rules include:
+    - assigning a value to an undeclared variable causes a `ReferenceError` instead of creating a global variable:
+        ```js
+        "use strict";
+
+        total = 10; // ReferenceError: total is not defined
+        ```
+    - deleting a variable used directly (`delete` operator is used to remove properties from objects) causes a `SyntaxError`:
+        ```js
+        "use strict";
+
+        let total = 10;
+        delete total; // SyntaxError
+        ```
+    - in a standalone function, `this` is `undefined`:
+        ```js
+        "use strict";
+
+        function showThis() {
+                console.log(this);
+        }
+
+        showThis(); // → undefined
+        ```
+
+Strict mode turns several silent failures into explicit errors.
+
 ### Var Scope
 - `var` has global and local-function scope.
 - In a block, a variable declared with `var` has global scope.
