@@ -183,7 +183,7 @@ Strict mode turns several silent failures into explicit errors.
 
 ### Examples
 
-- [Week02/functions-scopes.js](../Week02/functions-scopes.js)
+- [Week02/functions-scopes.js][functions-scopes.js]
 
 ### Summary
 
@@ -207,7 +207,7 @@ Strict mode turns several silent failures into explicit errors.
 - Storing this stack requires space in the computer’s memory.
     - When memory runs out, the call stack "blows" (or **stack overflow**).
 - Example:
-    - Available at: [Week02/egg-chicken.js](../Week02/egg-chicken.js)
+    - Available at: [Week02/egg-chicken.js][egg-chicken.js]
     - Throws the error "RangeError: Maximum call stack size exceeded".
 
     ```js
@@ -302,7 +302,7 @@ Strict mode turns several silent failures into explicit errors.
         console.log(square(7));
         // → 49
     ```
-- Examples: - [Week02/function-declarations.js](../Week02/function-declarations.js)
+- Examples: - [Week02/function-declarations.js][function-declarations.js]
 
 ### Closure
 - A **closure** is a function that remembers and can use variables from its surrounding scope, even after that scope has finished executing.
@@ -330,9 +330,14 @@ Strict mode turns several silent failures into explicit errors.
     - Even after `setCounter` finishes running, `counter` can still read and update `c`.
     - This is a **closure**: the function remembers its surrounding scope.
 
-- Examples: [Week02/closures.js](../Week02/closures.js)
+- Examples: [Week02/closures.js][closures.js]
 
 ---
+
+[functions-scopes.js]: https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/blob/main/Week02/functions-scopes.js
+[egg-chicken.js]: https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/blob/main/Week02/egg-chicken.js
+[function-declarations.js]: https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/blob/main/Week02/function-declarations.js
+[closures.js]: https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/blob/main/Week02/closures.js
 
 <!--
 ## Exercises
