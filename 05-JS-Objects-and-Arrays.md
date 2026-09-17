@@ -594,17 +594,23 @@ console.log(max(4, 9, 2, 7));
 ## Examples
 
 - Objects, arrays and constructor functions: 
-    - [Week02/arrays-objects.js](../Week02/arrays-objects.js)
+    - [Week02/arrays-objects.js][arrays-objects.js]
 - Constructor functions and prototype to add properties to an object: 
-    - [Week02/constructor-functions-and-prototype.js](../Week02/constructor-functions-and-prototype.js)
+    - [Week02/constructor-functions-and-prototype.js][constructor-functions-and-prototype.js]
 - Call and apply:
-    - [Week02/call-apply.js](../Week02/call-apply.js)
+    - [Week02/call-apply.js][call-apply.js]
 - Use of prototype and closure to change the built-in String `concat` method:
-    - [Week02/prototype-concat.js](../Week02/prototype-concat.js)
+    - [Week02/prototype-concat.js][prototype-concat.js]
 - JSON example:
-    - [Week02/json-ex.js](../Week02/json-ex.js)
+    - [Week02/json-ex.js][json-ex.js]
 
 ---
+
+[arrays-objects.js]: https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/blob/main/Week02/arrays-objects.js
+[constructor-functions-and-prototype.js]: https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/blob/main/Week02/constructor-functions-and-prototype.js
+[call-apply.js]: https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/blob/main/Week02/call-apply.js
+[prototype-concat.js]: https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/blob/main/Week02/prototype-concat.js
+[json-ex.js]: https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/blob/main/Week02/json-ex.js
 
 <!--
 
