@@ -14,3 +14,8 @@
 6. [JavaScript: Higher-Order Functions](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/06-JS-Higher-Order-Functions)
 7. [JavaScript: Modules, NPM and Testing](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/07-JS-Modules-NPM-Testing)
 8. [JavaScript: Asynchronous Programming](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/08-JS-Asynchronous)
+8. [JavaScript: Using Promises](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/09-JS-Using-Promises)
+
+## Assignments
+
+- [A1 (individual)](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/APW-2627-A1)
