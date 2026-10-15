@@ -17,6 +17,11 @@
 9. [JavaScript: Using Promises](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/09-JS-Using-Promises)
 10. [JavaScript: Asynchronous Tests and Async/Await](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/10-JS-Async-Tests-and-Async-Await)
 
+### Web Architecture and Programming
+
+11. [Web Architecture](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/11-Web-Architecture)
+12. [Express Framework](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/12-Express-Framework)
+
 
 ## Assignments
 
