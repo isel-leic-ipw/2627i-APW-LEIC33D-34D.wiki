@@ -1,4 +1,4 @@
-# Introduction to the Web
+# Web Architecture
 
 > "The World Wide Web (WWW, or simply Web) is an information space in which the items of interest, referred to as resources, are identified by global identifiers called Uniform Resource Identifiers (URI)."
 >
@@ -86,8 +86,8 @@
         ```
         authority = [userinfo "@"] host [":" port]
         ```
-- Syntax diagram:
-![Syntax Diagram](https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/URI_syntax_diagram.svg/1068px-URI_syntax_diagram.svg.png)
+- URI Syntax diagram:
+![URI Syntax Diagram](images/URI-syntax-diagram.svg)
 
 - Examples:
     ```
