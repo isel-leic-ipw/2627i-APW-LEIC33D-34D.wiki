@@ -206,4 +206,4 @@ export default function mapToHttpError(error) {
 
 ---
 
-[shopping-lists-app-v0.0.2]: https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/blob/main/shopping-lists-app/
+[shopping-lists-app]: https://github.com/isel-leic-ipw/2627-leic33D-34D-shopping-lists-app/tree/6bd27fc2d48b1e1c8e938ac4107e63b58ec03196
