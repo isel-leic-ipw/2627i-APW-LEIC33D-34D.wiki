@@ -84,7 +84,8 @@
     ```
     server.mjs → shopping-lists-api.mjs → shopping-lists-services.mjs → shopping-lists-data-mem.mjs
     ```
-- See example available at: [shopping-lists-app-v0.0.2/][shopping-lists-app-v0.0.2]
+- See example available at: [shopping-lists-app/][shopping-lists-app]
+    - 2nd commit.
 
 ## Web API Module
 
