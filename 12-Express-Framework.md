@@ -578,6 +578,6 @@ app.delete('/api/lists/:id/items/:itemId', deleteItem);
 
 ---
 
-[shopping-lists-app]: https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/blob/main/shopping-lists-app/
-[shopping-lists-requests]: https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/blob/main/shopping-lists-app/requests/requests.http
+[shopping-lists-app]: https://github.com/isel-leic-ipw/2627-leic33D-34D-shopping-lists-app/tree/bbce04084027651a7b20f129fc2ca26b7037649d
+[shopping-lists-requests]: https://github.com/isel-leic-ipw/2627-leic33D-34D-shopping-lists-app/tree/bbce04084027651a7b20f129fc2ca26b7037649d/requests
 
