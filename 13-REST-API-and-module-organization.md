@@ -12,7 +12,7 @@
     - Example: OpenAPI Specification
         - Describe the API and allow to generate its documentation.
 
-## REST Architecture
+## 1. REST Architecture
 
 - An architectural style for distributed *hypermedia* (or *hypertext*) systems.
     - https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm
@@ -54,7 +54,7 @@
 
 - Now, the application needs to be organized in modules (**layered system**).
 
-## Defining Modules
+## 2. Module Organization
 
 - **Server**: contains the entry point to the server application.
     - Defines an Express application `app` and middleware functions.
@@ -89,7 +89,7 @@
 
 ## Web API Module
 
-1. Define a Interface Between API Module and Services Module;
+1. Define an interface between API module and services module;
 2. Define Internal Errors for the services;
 3. Define a mapper between Internal Errors to HTTP Errors for the API module.
 
@@ -205,6 +205,35 @@ export default function mapToHttpError(error) {
 }
 ```
 
+### Directory Structure
+
+- Organize modules in directories:
+    - **data**: data content (*e.g.*, shopping lists, users).
+    - **services**: service modules with application logic.
+    - **web**: web part, such as API and representation files (*e.g.*, HTML).
+    - **commons**: modules that are common to all or a set of other modules (*e.g.*, errors).
+    - **tests**: HTTP requests and automatic tests (with Mocha).
+    - 
+- Example for Shopping Lists Web API:
+    ```tree
+    └─── shopping-lists-app/
+         ├─── package.json
+         ├─── server.mjs
+         ├─── commons/
+         |    └─── errors.mjs
+         ├─── data/
+         |    └─── shopping-lists-data.mjs
+         ├─── docs/
+         ├─── services/
+         |    └─── shopping-lists-services.mjs
+         ├─── tests/
+         └─── web/
+              ├─── api/
+              |    └─── shopping-lists-web-api.mjs
+              └─── map-to-http-errors.mjs
+
+- Example available at: [shopping-lists-app/][shopping-lists-app-with-directory-organization]
 ---
 
 [shopping-lists-app]: https://github.com/isel-leic-ipw/2627-leic33D-34D-shopping-lists-app/tree/6bd27fc2d48b1e1c8e938ac4107e63b58ec03196
+[shopping-lists-app-with-directory-organization]: https://github.com/isel-leic-ipw/2627-leic33D-34D-shopping-lists-app/tree/23e176017396076e5a09ac6c8c01e78efe41f949
