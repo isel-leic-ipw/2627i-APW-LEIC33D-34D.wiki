@@ -22,6 +22,7 @@
 11. [Web Architecture](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/11-Web-Architecture)
 12. [Express Framework](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/12-Express-Framework)
 13. [REST Web API and Module Organization](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/13-REST-API-and-module-organization)
+14. [OpenAPI](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/14-OpenAPI)
 
 
 ## Assignments
