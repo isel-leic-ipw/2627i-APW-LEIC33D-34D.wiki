@@ -29,7 +29,7 @@
 ## Assignments
 
 - [A1 (individual)](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/APW-2627-A1)
-- [A2 (group)](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/wiki/APW_IP-2627-1-A2)
+- [A2 - Part1 (group)](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/wiki/APW_IP-2627-1-A2)
     - Classroom repository and delivery: 
         - [LEIC 33D](https://classroom50.org/isel-leic-ipw/apw-2026-33d/assignments/2nd-practical-assignment-a2-gamer/accept)
         - [LEIC 34D](https://classroom50.org/isel-leic-ipw/apw-2026-34d/assignments/2nd-practical-assignment-a2-gamer/accept)
