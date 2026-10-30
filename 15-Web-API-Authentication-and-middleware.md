@@ -75,8 +75,10 @@
 - Middleware can be applied in two common ways:
     - `app.use(middleware)` applies it to requests handled by routes registered after it. 
         - An optional path limits it to that path and its subpaths, *e.g.* `app.use('/api', middleware)`.
+        - The same applies to router-level middleware with `router.use(middleware)`, within that router (we will study this later).
     - `app.METHOD(path, middleware, handler)` applies it only to the specified route and HTTP method, before the handler. 
         - Multiple middleware functions are executed in order.
+        - The router-level equivalent is `router.METHOD(path, middleware, handler)` (we will study it later).
     - **Middlewares are applied in order**.
 - Example of a middleware function to log the Request method and URL:
     ```javascript
@@ -107,7 +109,7 @@
 - Error-handling middleware (we will study it later)
 - Router-level middleware (we will study it later)
 
-## Built-in Middleware
+#### Built-in Middleware
 
 - From version 4.x onwards, Express no longer includes middleware by default, with functions now available as separate modules:
     - `express.static`: Serves static files.
@@ -124,9 +126,26 @@
     app.use(express.json());
     ```
 
+#### Application-level Middleware
+
+- Application-level middleware is bound to an Express application using `app.use()` or `app.METHOD()`.
+- Use `app.use()` to run middleware for matching requests, or `app.METHOD()` to run it for a specific route and HTTP method.
+- Register middleware in the order it should execute. 
+    - Middleware registered with `app.use()` only affects routes registered after it.
+- For example, an authentication middleware can protect all API routes registered after it, while public routes must be registered before it:
+    ```javascript
+    app.post('/api/users', createUser); // Public route
+    app.use('/api', authMiddleware);    // Protect subsequent /api routes
+    app.get('/api/lists', getLists);
+    ```
+- Middleware can also be applied to a single route:
+    ```javascript
+    app.get('/api/profile', authMiddleware, getProfile);
+    ```
+
 ## Shopping Lists App: Web API Authentication
 
-### Middleware
+### Middleware Authentication
 
 - The middleware extracts the token from the header.
 - Use the `users-services.mjs` to find the user.
@@ -369,16 +388,6 @@ function removeSensitiveData(user) {
                     ...
         ```
 
-
-### The Complete Code
-
-- The complete code includes some refactorings in relation to the last commited code, such as:
-    - a function to validate the data of a new shopping list;
-    - a function to validate the data of a new item;
-    - a function to validate the data of an update item;
-    - these functions are reused by the services instead of repeating the validation code in each operation.
-- Available at: [shopping-lists-app/][shopping-list-app]
-
 ### Testing with Rest Client
 
 - Now, to request a shopping list, a previous registered token should be used.
@@ -399,6 +408,16 @@ function removeSensitiveData(user) {
     }
     ```
 
+### The Complete Code (version with API Authentication)
+
+- The complete code includes some refactorings in relation to the last commited code, such as:
+    - a function to validate the data of a new shopping list;
+    - a function to validate the data of a new item;
+    - a function to validate the data of an update item;
+    - these functions are reused by the services instead of repeating the validation code in each operation.
+- Available at: [shopping-lists-app/][shopping-list-app]
+
 ---
 
+[middleware-samples]: https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/tree/main/Week08/middleware-samples
 [shopping-lists-app]: https://github.com/isel-leic-ipw/2627-leic33D-34D-shopping-lists-app/tree/e8d762f68bc2cfae1a6bbb8103ddb7642e57b6c1
