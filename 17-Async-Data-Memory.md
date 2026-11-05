@@ -488,4 +488,4 @@ export default function authMiddleware(req, res, next){
 
 ---
 [express-handler-blocking]: https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/tree/main/Week09/express-handler-blocking
-[shopping-lists-app]: https://github.com/isel-leic-ipw/2627-leic33D-34D-shopping-lists-app/tree/b19583514d87be4d222e0c09980715374054e775
+[shopping-lists-app]: https://github.com/isel-leic-ipw/2627-leic33D-34D-shopping-lists-app/tree/cfb3bd9420b77afbd775566a581e2c4a8e7d5083
