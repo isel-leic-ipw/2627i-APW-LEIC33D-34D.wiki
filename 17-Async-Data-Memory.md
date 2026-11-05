@@ -9,7 +9,7 @@
 - A route handler that takes a long time to run **synchronously** blocks that thread:
     - while it runs, the server cannot start any other handler;
     - **all** the other clients wait, even for routes that are fast.
-- Example ([Week09/handler-express-blocking/][handler-express-blocking]): a fast route and a route that uses a synchronous, CPU-intensive function (`bcrypt.hashSync`, to hash the password of a new user):
+- Example ([Week09/express-handler-blocking/][express-handler-blocking]): a fast route and a route that uses a synchronous, CPU-intensive function (`bcrypt.hashSync`, to hash the password of a new user):
 
 ```js
 import express from 'express';
@@ -93,8 +93,6 @@ app.post('/registerAsync', (req, res) => {
     - If the data module is synchronous, every handler that uses it would block the server as in the example above.
 - Therefore, the data module, the services and the Web API handlers are changed to **return Promises**.
     - By using Promises from now on, the layers do not have to change when the storage is replaced.
-
-[handler-express-blocking]: https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/blob/main/Week09/handler-express-blocking/
 
 
 ## Asynchronous Web Application
@@ -489,4 +487,5 @@ export default function authMiddleware(req, res, next){
 - The code is available at: [shopping-lists-app/][shopping-lists-app]
 
 ---
+[express-handler-blocking]: https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/tree/main/Week09/express-handler-blocking
 [shopping-lists-app]: https://github.com/isel-leic-ipw/2627-leic33D-34D-shopping-lists-app/tree/b19583514d87be4d222e0c09980715374054e775
