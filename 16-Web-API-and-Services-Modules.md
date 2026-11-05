@@ -57,7 +57,7 @@ export function getList(req, res){
 
 ### The solution: a higher-order function
 
-- A new module, `web/api/handler-request-response.mjs`, exports `wrapperHandler`.
+- A new module, `web/api/helpers.mjs`, exports `wrapperHandler`.
     - Used by `web/api/shopping-lists-api.mjs` and `web/api/users-api.mjs`.
 - It receives a *handler* and returns an Express handler that executes the *handler* and sends the response:
 
@@ -116,7 +116,7 @@ sequenceDiagram
 
 ```js
 import * as services from '../../services/shopping-lists-services.mjs';
-import wrapperHandler from './handler-request-response.mjs';
+import wrapperHandler from './helpers.mjs';
 import { InternalError } from '../../commons/errors.mjs';
 
 // Operations on shopping lists and items in a list using the wrapperHandler function
@@ -152,18 +152,20 @@ function createListInternal(req, res){
   // In case of success, return a message indicating that the list was created
   if (ret.constructor !== InternalError){
     const newList = ret;
-    res.status(201);                        // the wrapper keeps this status in res.json(...)
+    res.status(201); // the wrapper keeps this status in res.json(...)
     return {
       message: `List id ${newList.id} was added!`,
       list: newList
     };
   }
 
-  return ret;                               // the wrapper converts it into an HTTP error
+  return ret; // the wrapper converts it into an HTTP error
 }
 ```
 
-> **Note:** the status of a successful response is set with `res.status(201)` *before* returning the body. The wrapper then calls `res.json(result)`, which uses the status already defined.
+> [!NOTE]
+> The status of a successful response is set with `res.status(201)` *before* returning the body. 
+> The wrapper then calls `res.json(result)`, which uses the status already defined.
 
 ### Using it in `users-api.mjs`
 
@@ -172,7 +174,7 @@ function createListInternal(req, res){
 ```js
 import * as services from '../../services/users-services.mjs';
 import { InternalError } from '../../commons/errors.mjs';
-import wrapperHandler from './handler-request-response.mjs';
+import wrapperHandler from './helpers.mjs';
 
 export const createUser = wrapperHandler(createUserInternal);
 
@@ -471,4 +473,9 @@ const list = shoppingListFactory.create('Grocery Shopping', [
 
 - For this reason the ids used in the manual tests (`test/requests/*.http`) are now variables, such as `@NEW_LIST_ID=7`, instead of fixed values: the id of a new list depends on how many lists the factory has already created.
 
+## Shopping Lists App Code
 
+- The code is available at: [shopping-lists-app/][shopping-lists-app]
+
+---
+[shopping-lists-app]: https://github.com/isel-leic-ipw/2627-leic33D-34D-shopping-lists-app/tree/b8fa416a10e8d986d9d966ea567cbaeac71b5269
