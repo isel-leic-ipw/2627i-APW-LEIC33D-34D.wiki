@@ -26,6 +26,7 @@
 15. [Web API Authentication and Express Middleware](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/15-Web-API-Authentication-and-middleware)
 16. [Web API Module Improvements and the Data Module](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/16-Web-API-and-Services-Modules)
 17. [Web API: Asynchronous Data Memory](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/17-Async-Data-Memory)
+18. [Dependency Injection and Unit Tests](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/18-Dependency-Injection-and-Unit-Tests)
 
 
 ## Assignments
