@@ -197,7 +197,7 @@ flowchart LR
 ```mermaid
 flowchart LR
     server["server.mjs (Express App)"] --> shoppingListsApi["shopping-lists-api.mjs"]
-    server --> usersApi["users-api"]
+    server --> usersApi["users-api.mjs"]
 
     shoppingListsApi --> shoppingListsServices["shopping-lists-services.mjs"]
     shoppingListsApi --> usersServices["users-services.mjs"]
@@ -517,11 +517,11 @@ export default function createBearerAuthMiddleware(userServices) {
 
 - Unit tests isolate each layer by mocking the layer directly below it (to simulate dependencies) and simulating the layer above it (to trigger actions):
 
-- **API Layer Tests (`shopping-lists-api.test.mjs`)**:
+- **API Layer Tests (`shopping-lists-api-test.mjs`)**:
   - **Layer Above (Mocked)**: Express `req` and `res` objects simulated via a `run()` helper function.
   - **Unit Under Test**: `createShoppingListsApi()` that provides all application operations through a object of functions.
   - **Layer Below (Mocked)**: `shopping-lists-services-mock.mjs` and `users-services-mock.mjs` simulate business logic and token verification.
-- **Services Layer Tests (`shopping-lists-services.test.mjs`)**:
+- **Services Layer Tests (`shopping-lists-services-test.mjs`)**:
   - **Layer Above (Caller)**: Mocha test suite invoking service methods directly.
   - **Unit Under Test**: `createShoppingListsServices()`, that provides all application operations through a object of functions.
   - **Layer Below (Mocked)**: `shopping-lists-data-mock.mjs` simulates data persistence and error scenarios.
