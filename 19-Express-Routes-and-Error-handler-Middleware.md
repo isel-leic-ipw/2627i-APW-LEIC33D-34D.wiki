@@ -22,8 +22,8 @@ export default function createShoppingListsApi() {
   const router = express.Router();
 
   
-  router.get('/', getLists);
-  router.get('/:id', getList);
+  router.get('/lists', getLists);
+  router.get('/lists/:id', getList);
   // other routes
 
   return router;
@@ -33,7 +33,7 @@ export default function createShoppingListsApi() {
 ```javascript
 // server.mjs
 import express from 'express';
-import { createTaskApi } from './web/api/shopping-lists-api.mjs';
+import { createShoppingListsApi } from './web/api/shopping-lists-api.mjs';
 
 const app = express();
 
@@ -43,8 +43,8 @@ app.use('/api', createShoppingListsApi());
 ```
 
 - In this example, mounting the router at `/api/lists` means:
-    - `router.get('/')` handles `GET /api/lists`, and 
-    - `router.get('/:id')` handles `GET /api/lists/:id`.
+    - `router.get('/lists')` handles `GET /api/lists`, and 
+    - `router.get('/lists/:id')` handles `GET /api/lists/:id`.
 - The router isolates Shopping Lists routes and their middleware from the main `server.mjs` configuration.
 - Both the direct `app.get()` approach and the `express.Router()` approach define standard Express routes.
 - `express.Router()` provides a way to organize them into modules.
@@ -320,7 +320,7 @@ Connection: close
 }
 ```
 
-- For the example of a malformatted JSON, the `express.json()` middleware thows a `SyntaxError`.
+- For the example of a malformatted JSON, the `express.json()` middleware throws a `SyntaxError`.
     - This error falls in `mapOtherErrors(error)` function that reproduces the syntax error.
 
 ```http
@@ -351,10 +351,58 @@ Connection: close
 }
 ```
 
+#### Centralizing Error Handling
+
+- Now, all errors can be centralized and handled uniformly by the error-handling middleware.
+- To achieve this, `wrapperHandler` forwards any caught error by calling `next(error)` in the `.catch()` block:
+
+```javascript
+// web/api/helpers.mjs
+export default function wrapperHandler(handler){
+  return function (req, res, next){
+    handler(req, res)
+      .then(result => {
+        res.json(result);
+      })
+      .catch(error => {
+        next(error);
+      });
+  };
+}
+```
+
+- The same approach is applied to the authentication middleware, which now delegates all errors using `next(error)` instead of handling responses directly:
+
+```javascript
+// web/auth-middleware.mjs
+function bearerToken(req, res, next) {
+    const authorization = req.get('Authorization');
+    const [scheme, token] = authorization?.trim().split(' ') ?? [];
+
+    if (scheme !== 'Bearer' || !token) {
+        return next(ERRORS.AUTHENTICATION_REQUIRED('Token is required.'));
+    }
+
+    return userServices.getUserByToken(token)
+        .then(user => {
+            req.user = user;
+            next();
+        })
+        .catch(error => {
+            next(error);
+        });
+}
+```
+
+- Consequently, the `sendHttpError` helper function is moved to `web/error-middleware.mjs`, as this middleware is now the single module responsible for formatting and sending HTTP error responses.
+
+> [!NOTE]
+> **Unit Testing**: The `run` helper function that simulates Express execution in `test/shopping-lists-api.test.mjs` was updated to incorporate the error-handling middleware. Because route handlers and authentication middleware now forward errors via `next(error)` instead of sending responses directly, the test runner must invoke the error middleware when an error occurs to properly capture and format the HTTP response.
+
 ### Shopping Lists Web API Code
 
 - The code is available at: [shopping-lists-app/][shopping-lists-app]
 
 ---
 [middleware-error-handling]: https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/tree/main/Week11/middleware-error-handling
-[shopping-lists-app]: https://github.com/isel-leic-ipw/2627-leic33D-34D-shopping-lists-app/tree/65f9c81ab9c98b49c163b58019a2f5a0901571d2
+[shopping-lists-app]: https://github.com/isel-leic-ipw/2627-leic33D-34D-shopping-lists-app/tree/710fe6f796b2410a4e25d956749c0cab71596b8f
