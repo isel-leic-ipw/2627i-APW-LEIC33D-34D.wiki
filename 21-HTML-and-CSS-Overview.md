@@ -491,7 +491,7 @@
 | `height`      | Height of the element                     | `height: 50px;`         |
 | `color`       | Color (of the element or font)            | `color: green;`         |
 | `font-size`   | Font size                                 | `font-size: 12px;`      |
-| `border`      | Color, type, and thickness of the border  | `border: 1px red solid` |
+| `border`      | Color, type, and thickness of the border  | `border: 1px red solid;` |
 
 ### Selectors
 
@@ -521,8 +521,8 @@
 
 - In a simplified way, elements can be selected by:
     1. Their **id** (**specific element**); or
-    2. Their **type** (**all elements of that type**); or
-    3. Their **class** (**all elements of a class**).
+    2. Their **class** (**all elements of a class**); or
+    3. Their **type** (**all elements of that type**).
 - It is also possible to combine these criteria.
 
 | Selector      | Description                                                    |
@@ -531,6 +531,8 @@
 | #myElement    | Selects the element with **id** `myElement`                    |
 | .myClass      | Selects **all** elements of the class `myClass`                |
 | p.myClass     | Selects **all** `<p>` elements of the class `myClass`          |
+
+- More specific selectors override more generic selectors, regardless of the order in which they appear in the `<style>` tag or CSS file.
 
 #### CSS: An Example
 
