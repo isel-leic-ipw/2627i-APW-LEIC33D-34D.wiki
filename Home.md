@@ -27,14 +27,21 @@
 16. [Web API Module Improvements and the Data Module](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/16-Web-API-and-Services-Modules)
 17. [Web API: Asynchronous Data Memory](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/17-Async-Data-Memory)
 18. [Dependency Injection and Unit Tests](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/18-Dependency-Injection-and-Unit-Tests)
+19. [Express Routes and Error-handler Middleware](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/19-Express-Routes-and-Error-handler-Middleware)
+20. [Third-Party Middleware and Safety and Idempotence Properties](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/20-Third-party-Middleware-and-Safety-and-Idempotence)
+21. [HTML and CSS Overview](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/21-HTML-and-CSS-Overview)
+22. [Handlebars Template Engine with Express](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/22-Handlebars-Template-Engine)
+23. [Elasticsearch](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/23-Elasticsearch)
 
 
 ## Assignments
 
 - [A1 (individual)](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/APW-2627-A1)
-- [A2 - Part1 (group)](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/wiki/APW_IP-2627-1-A2)
+- [A2 - GAMER-Part1 (group)](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/wiki/APW_IP-2627-1-A2)
     - Classroom repository and delivery: 
         - [LEIC 33D](https://classroom50.org/isel-leic-ipw/apw-2026-33d/assignments/2nd-practical-assignment-a2-gamer/accept)
         - [LEIC 34D](https://classroom50.org/isel-leic-ipw/apw-2026-34d/assignments/2nd-practical-assignment-a2-gamer/accept)
     - Students form groups: the first student creates the group when accepting, then adds teammates up to the max group size.
     - Groups must consist of 2 to 3 students.
+- [A3 - GAMER-Part2 (group)](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/wiki/APW_IP-2627-1-A3)
+    - Use the same repository of A2.
