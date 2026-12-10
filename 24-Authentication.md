@@ -524,4 +524,4 @@ flowchart LR
     ```
 
 ---
-[session-cookies-example]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC33D/blob/main/Week14/session-cookies-example
+[session-cookies-example]: https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/tree/main/Week14/session-cookies-example
