@@ -575,7 +575,7 @@ To test sending an OTP email without building a full backend yet, we can use **B
 2. Paste the following HTTP `POST` request (replace the placeholders with your actual API key and emails):
 
 ```http
-POST [https://api.brevo.com/v3/smtp/email](https://api.brevo.com/v3/smtp/email)
+POST https://api.brevo.com/v3/smtp/email
 accept: application/json
 content-type: application/json
 api-key: xkeysib-YOUR_BREVO_API_KEY_HERE
