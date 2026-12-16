@@ -32,6 +32,8 @@
 21. [HTML and CSS Overview](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/21-HTML-and-CSS-Overview)
 22. [Handlebars Template Engine with Express](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/22-Handlebars-Template-Engine)
 23. [Elasticsearch](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/23-Elasticsearch)
+24. [Web Site Authentication](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/24-Authentication)
+25. [Client-side Javascript](https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/wiki/25-Client-side)
 
 
 ## Assignments
@@ -44,4 +46,6 @@
     - Students form groups: the first student creates the group when accepting, then adds teammates up to the max group size.
     - Groups must consist of 2 to 3 students.
 - [A3 - GAMER-Part2 (group)](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/wiki/APW_IP-2627-1-A3)
+    - Use the same repository of A2.
+- [A4 - GAMER-Part3 (group)](https://github.com/isel-leic-ipw/2627i-APW-LEIC31N/wiki/APW_IP-2627-1-A4)
     - Use the same repository of A2.
