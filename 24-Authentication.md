@@ -530,71 +530,75 @@ flowchart LR
 - When delivered via email, it confirms that the person registering on a website actually owns and has access to that email inbox.
 - Once used (or after a short period, like 5 minutes), the code is discarded and cannot be used again.
 
-### User Registration Protocol using Email OTP
-- When a new user signs up on a web application, we can verify their email using a simple challenge-response flow:
-
-1. **Form Submission:** The user types their email address into the registration page and clicks "Register".
-2. **Code Generation:** The backend server generates a random 6-digit number (e.g., `739204`) and saves it temporarily linked to that user's email.
-3. **Email Delivery:** The server sends an HTTP request to an email service (like Brevo) to deliver the 6-digit code to the user's inbox.
-4. **The Challenge:** The web page redirects to a verification screen asking: *"Enter the 6-digit code sent to your email."*
-5. **Verification:** The user checks their email, types the code into the web page, and submits it.
-6. **Account Activation:** The server compares the submitted code with the saved code. If they match, the registration is complete.
+### User Registration and Login Protocol using Email OTP
+- **Registration:** 
+    - The user submits their email address. 
+    - The server generates a 6-digit OTP, stores it temporarily alongside the email address, and sends it to that address.
+- **Email verification:** 
+    - The user checks their email and submits the received code. 
+    - If the code is correct and still valid, the server activates the account and starts a session.
+- **Login:** 
+    - The user submits their email address to request a new OTP. 
+    - The server sends a code to that address. 
+    - If it is correct and still valid, the server starts a session and grants access to the authenticated area.
 
 ```mermaid
 sequenceDiagram
     actor User
-    participant WebApp as Web App (Server)
-    participant Brevo as Brevo Email API
+    participant Server
+    participant Brevo
 
-    User->>WebApp: 1. Submits email to register
-    Note over WebApp: 2. Generates 6-digit OTP (e.g., 739204)
-    WebApp->>Brevo: 3. HTTP POST (Send email with OTP)
-    Brevo-->>User: 4. Delivers email with code
-    WebApp-->>User: 5. Asks user for the 6-digit code
-    User->>WebApp: 6. Submits code 739204
-    Note over WebApp: 7. Checks if codes match
-    WebApp-->>User: 8. Registration confirmed!
-
+    User->>Server: Submits email address for registration
+    Note over Server: Generates and temporarily stores a 6-digit OTP
+    Server->>Brevo: Sends email containing the OTP
+    Brevo-->>User: Delivers the verification code
+    User->>Server: Enters and submits the OTP
+    Note over Server: Validates the code and activates the account
+    Server-->>User: Registration confirmed
+    User->>Server: Requests login using email address
+    Server->>Brevo: Sends a new OTP
+    Brevo-->>User: Delivers the login code
+    User->>Server: Enters and submits the OTP
+    Note over Server: Validates the code and starts a session
+    Server-->>User: Login successful, access to the authenticated area
 ```
-
----
 
 ### Sending an Email with Brevo & VS Code REST Client
 
-To test sending an OTP email without building a full backend yet, we can use **Brevo** (an email API provider) and the **REST Client** extension in VS Code.
+- To test sending an OTP email without building a full backend yet, we can use **Brevo** (an email API provider) and the **REST Client** extension in VS Code.
 
 #### Prerequisites
 
-* A free **Brevo** account with an **API Key** (found under *SMTP & API* in your Brevo dashboard).
-* Your sender email (e.g., `a12345@alunos.isel.pt`) validated in Brevo under *Senders, Domains & Dedicated IPs*.
-* The **REST Client** extension installed in VS Code.
+- A free **Brevo** account with an **API Key** (found under *SMTP & API* in your Brevo dashboard).
+- Your sender email (e.g., `a12345@alunos.isel.pt`) validated in Brevo under *Senders, Domains & Dedicated IPs*.
+- The **REST Client** extension installed in VS Code.
 
 #### Making the HTTP Request
 
 1. In VS Code, create a new file named `send-otp.http`.
 2. Paste the following HTTP `POST` request (replace the placeholders with your actual API key and emails):
 
-```http
-POST https://api.brevo.com/v3/smtp/email
-accept: application/json
-content-type: application/json
-api-key: xkeysib-YOUR_BREVO_API_KEY_HERE
+    ```http
+    POST https://api.brevo.com/v3/smtp/email
+    accept: application/json
+    content-type: application/json
+    api-key: xkeysib-YOUR_BREVO_API_KEY_HERE
 
-{
-  "sender": {
-    "name": "APW App",
-    "email": "a12345@alunos.isel.pt"
-  },
-  "to": [
     {
-      "email": "your.personal.email@gmail.com",
-      "name": "Student"
+    "sender": {
+        "name": "APW App",
+        "email": "a12345@alunos.isel.pt"
+    },
+    "to": [
+        {
+        "email": "your.personal.email@gmail.com",
+        "name": "Student"
+        }
+    ],
+    "subject": "Your Registration Verification Code",
+    "htmlContent": "<html><body><h2>Welcome!</h2><p>Your verification code is: <strong>739204</strong></p></body></html>"
     }
-  ],
-  "subject": "Your Registration Verification Code",
-  "htmlContent": "<html><body><h2>Welcome!</h2><p>Your verification code is: <strong>739204</strong></p></body></html>"
-}
-```
+    ```
 
 3. Click the **Send Request** link that appears directly above the `POST` line in VS Code.
 4. Check the response panel on the right: a `201 Created` status with a `messageId` means the email was successfully sent.
