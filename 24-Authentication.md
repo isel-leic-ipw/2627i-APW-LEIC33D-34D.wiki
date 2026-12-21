@@ -26,6 +26,12 @@
 | **Encryption** | None built-in (relies entirely on HTTPS) |
 | **Best Use Case** | Internal APIs, quick prototypes, or simple server-to-server communication |
 
+### Demo: Shopping Lists with Basic Authentication
+
+- Shopping lists application demostration with Basic Authentication.
+    - Note that Basic Authentication does not use sessions, and therefore its login and logout flow is limited.
+- Code is available at: [shopping-lists-app][shopping-lists-app]
+
 ### Web Cookies
 
 - **Web Cookie** is a very common way to implement a **authenticated session** with a Browser.
@@ -619,3 +625,4 @@ sequenceDiagram
 ---
 [session-cookies-example]: https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/tree/main/Week14/session-cookies-example
 [otp-session-example]: https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/tree/main/Week15/otp-session-example
+[shopping-lists-app]: https://github.com/isel-leic-ipw/2627-leic33D-34D-shopping-lists-app/tree/5b16cfc2848d628ac2822b92419c5f078d443615
