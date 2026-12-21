@@ -563,46 +563,59 @@ sequenceDiagram
     Server-->>User: Login successful, access to the authenticated area
 ```
 
-### Sending an Email with Brevo & VS Code REST Client
+### Sending an Email with Brevo
 
-- To test sending an OTP email without building a full backend yet, we can use **Brevo** (an email API provider) and the **REST Client** extension in VS Code.
+- To test sending an OTP email without building a full backend yet, use:
+    - **Brevo** (an email API provider) and 
+    - an HTTP request application (*e.g.*, **REST Client** extension in VS Code).
 
 #### Prerequisites
 
 - A free **Brevo** account with an **API Key** (found under *SMTP & API* in your Brevo dashboard).
-- Your sender email (e.g., `a12345@alunos.isel.pt`) validated in Brevo under *Senders, Domains & Dedicated IPs*.
-- The **REST Client** extension installed in VS Code.
+- Your sender email (*e.g.*, `a12345@alunos.isel.pt`) validated in Brevo under *Senders, Domains & Dedicated IPs*.
+- HTTP request application: *e.g.*, the **REST Client** extension installed in VS Code.
 
 #### Making the HTTP Request
 
-1. In VS Code, create a new file named `send-otp.http`.
-2. Paste the following HTTP `POST` request (replace the placeholders with your actual API key and emails):
+- Consider the following HTTP `POST` request (replace the placeholders with your actual API key and emails):
 
     ```http
     POST https://api.brevo.com/v3/smtp/email
     accept: application/json
     content-type: application/json
-    api-key: xkeysib-YOUR_BREVO_API_KEY_HERE
+    api-key: YOUR_BREVO_API_KEY_HERE
 
     {
-    "sender": {
-        "name": "APW App",
-        "email": "a12345@alunos.isel.pt"
-    },
-    "to": [
-        {
-        "email": "your.personal.email@gmail.com",
-        "name": "Student"
-        }
-    ],
-    "subject": "Your Registration Verification Code",
-    "htmlContent": "<html><body><h2>Welcome!</h2><p>Your verification code is: <strong>739204</strong></p></body></html>"
+        "sender": {
+            "name": "APW App",
+            "email": "a12345@alunos.isel.pt"
+        },
+        "to": [
+            {
+            "email": "your.personal.email@gmail.com",
+            "name": "Student"
+            }
+        ],
+        "subject": "Your Registration Verification Code",
+        "htmlContent": "<html><body><h2>Welcome!</h2><p>Your verification code is: <strong>739204</strong></p></body></html>"
     }
     ```
 
-3. Click the **Send Request** link that appears directly above the `POST` line in VS Code.
-4. Check the response panel on the right: a `201 Created` status with a `messageId` means the email was successfully sent.
+- Brevo API provides an JSON format to send a e-mail:
+    - **sender**: the sender e-mail registered in Brevo dashboard (found under *Senders, Domains & Dedicated IPs*);
+    - **to**: the recipient e-mail;
+    - **subject**: the e-mail subject (title);
+    - **htmlContent**: the HTML e-mail content.
 
+### Simple OTP Session Cookie Application
+
+- Demonstration of an OTP session cookie applicaiton:
+    1) mocking the sending e-mail process (OTP code is presented in the console);
+    2) sending e-mail with Brevo API.
+- Code is available at: [Week15/otp-session-example/][otp-session-example]
+    - To use the Brevo API, provide your API credentials and change `sendOtpEmail` to `sendOtpEmail` in the `otp.mjs` file.
+    - Remember to authorize the IP address under *Security > Authorized IPs* in the Brevo dashboard.
 
 ---
 [session-cookies-example]: https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/tree/main/Week14/session-cookies-example
+[otp-session-example]: https://github.com/isel-leic-ipw/2627i-APW-LEIC33D-34D/tree/main/Week15/otp-session-example
